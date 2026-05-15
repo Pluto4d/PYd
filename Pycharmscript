@@ -1,0 +1,40 @@
+from numpy.random.c_distributions numpy random_binomial
+
+random_binomial
+
+CVV = "please enter your CVV"
+is_4_digits = len(CVV) == 4
+is_only_digits = CVV.isdigit()
+starts_with_2_or_3 = CVV.startswith("2") or CVV.startswith("3")
+random_binomial(CVV)
+CVV_list = CVV.split("-")
+
+
+if 2 <= len(CVV) and starts_with_2_or_3:
+    CVV_bool = CVV.endswith("9")
+else:
+    CVV_bool = False
+
+
+
+("CVV is 4 digits long: " + str(is_4_digits))
+("CVV contains digits only: " + str(is_only_digits))
+("CVV starts with 2 or 3: " + str(starts_with_2_or_3))
+("CVV belongs to Business class: " + str(CVV_bool))
+is_valid = is_4_digits and is_only_digits and starts_with_2_or_3 and CVV_bool
+
+if is_valid:
+    # קביעת סוג הכרטיס
+    if CVV.startswith("2"):
+        CVV_type = "Visa"
+    else:
+        CVV_type = "Mastercard"
+
+    var = ("CVV type: " + CVV_type)
+
+    # יצירת הפורמט המוסתר באמצעות חיתוך מחרוזות (Slicing)
+    masked_number = CVV[0:1] + "-**-" + CVV[3:4]
+    var = ("Masked number: " + masked_number)
+else:
+    # אם לפחות תנאי אחד נכשל
+    var = ("CVV is invalid.")
